@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{% static 'accounts/css/user_dashboard.css' %}">
+</head>
+<body>
+
+<header class="top-nav">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <nav class="nav-links">
+        <a href="#">Khóa học</a>
+        <a href="#">Kỹ năng</a>
+        <a href="#">Tiến độ</a>
+        <a href="#">Thi thử</a>
+        <a href="#">Điểm số</a>
+        <a href="#">Chứng chỉ</a>
+    </nav>
+
+    <div class="profile" onclick="toggleProfileDropdown()">
+        <img src="https://i.pravatar.cc/40" alt="avatar" class="avatar">
+        <span>{{ request.user.username }}</span>
+        <div class="dropdown" id="profileDropdown">
+            <a href="#">Hồ sơ</a>
+            <a href="{% url 'logout' %}">Đăng xuất</a>
+        </div>
+    </div>
+</header>
+
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+    <a href="#">Trang chủ</a>
+    <a href="#">Khóa học</a>
+    <a href="#">Ưu tiên</a>
+    <a href="#">Cài đặt</a>
+</aside>
+
+<!-- Nội dung chính -->
+<main class="content">
+    <h1>Chào mừng, <span>{{ request.user.username }}</span> nhe</h1>
+    <p>Chúc bạn học tập thật hiệu quả hôm nay </p>
+</main>
+
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+function toggleProfileDropdown() {
+    document.getElementById("profileDropdown").classList.toggle("show-dropdown");
+}
+</script>
+
+</body>
+</html>

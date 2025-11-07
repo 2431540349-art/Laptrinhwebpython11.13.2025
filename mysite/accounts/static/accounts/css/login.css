@@ -1,0 +1,139 @@
+/* ==== Toàn bộ trang ==== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffeaea, #f5c0c0); /* gradient trắng – đỏ nhẹ */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==== Nền chữ AI lớn ==== */
+body::before {
+  content: "AI";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 250px;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  color: rgba(255, 0, 0, 0.15); /* đỏ nhạt mờ */
+  letter-spacing: 30px;
+  z-index: 0;
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.3); /* ánh sáng đỏ mờ */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ==== Khung đăng ký ==== */
+form {
+  background-color: rgba(255, 255, 255, 0.95); /* form trắng trong */
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 350px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+form:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* ==== Tiêu đề ==== */
+h2 {
+  text-align: center;
+  color: #b71c1c; /* đỏ đậm tiêu đề */
+  margin-bottom: 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ==== Nhãn và ô nhập ==== */
+label {
+  font-size: 14px;
+  color: #555;
+  display: block;
+  margin-bottom: 6px;
+  margin-top: 10px;
+}
+
+/* ==== Ô nhập ==== */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+/* ==== Hiệu ứng khi focus ==== */
+input:focus {
+  border-color: #b71c1c; /* đỏ đậm */
+  box-shadow: 0 0 8px rgba(183, 28, 28, 0.3);
+}
+
+/* ==== Nút đăng ký ==== */
+button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #ffeaea, #f5c0c0); /* trắng đỏ nhẹ */
+  border: 2px solid #b71c1c;
+  color: #b71c1c; /* chữ đỏ */
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #f5c0c0, #ffeaea);
+  box-shadow: 0 4px 15px rgba(183, 28, 28, 0.4);
+  color: white;
+}
+
+/* ==== Liên kết ==== */
+a {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #b71c1c;
+}
+
+/* ==== Hiệu ứng ánh sáng AI ==== */
+form::before {
+  content: "";
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  border-radius: 20px;
+  background: radial-gradient(circle at top left, rgba(255,0,0,0.3), transparent 70%);
+  z-index: -1;
+}
